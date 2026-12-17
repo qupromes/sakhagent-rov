@@ -450,22 +450,22 @@ main {
 
 .hero-main-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.75fr);
-  gap: clamp(32px, 5vw, 72px);
+  grid-template-columns: minmax(0, 1.32fr) minmax(260px, 0.68fr);
+  gap: clamp(32px, 4.5vw, 64px);
   align-items: center;
   margin: auto 0;
   padding: clamp(28px, 4vh, 52px) 0;
 }
 
-/* Milkinside + Tequs Two-Tone Editorial Headline */
+/* Milkinside + Tequs Two-Tone Editorial Headline (balanced 2-line dim statement, zero orphans) */
 .hero-headline {
   font-family: var(--font-sans);
-  font-size: clamp(36px, 4.8vw, 68px);
+  font-size: clamp(30px, 3.65vw, 54px);
   font-weight: 300;
-  line-height: 1.08;
-  letter-spacing: -0.032em;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
   color: var(--cream);
-  margin-bottom: 26px;
+  margin-bottom: 24px;
 }
 
 .hero-headline .em {
@@ -1128,10 +1128,11 @@ main {
 .rov-stage {
   position: sticky;
   top: 76px;
-  background: radial-gradient(circle at 50% 42%, #f7eee4 0%, #ead9c6 68%, #dfc9b2 100%);
-  border: 1px solid var(--line-light);
+  background: radial-gradient(ellipse 80% 68% at 50% 34%, #13446a 0%, #06253e 52%, #011423 100%);
+  border: 1px solid rgba(1, 26, 45, 0.22);
   border-radius: var(--r-card);
   overflow: hidden;
+  box-shadow: 0 22px 54px rgba(1, 26, 45, 0.18);
 }
 
 .rov-viewport-wrap {
@@ -1191,9 +1192,10 @@ main {
   letter-spacing: 0.04em;
   padding: 6px 12px;
   border-radius: 999px;
-  background: rgba(233, 212, 191, 0.85);
-  border: 1px solid var(--line-light);
-  color: var(--navy-mid);
+  background: rgba(1, 18, 32, 0.72);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(233, 212, 191, 0.22);
+  color: var(--cream);
   transition: opacity 0.2s;
 }
 
@@ -1222,15 +1224,47 @@ main {
   color: var(--cream);
 }
 
+.rov-stage .seg-switch {
+  background: rgba(1, 18, 32, 0.72);
+  border-color: rgba(233, 212, 191, 0.22);
+  backdrop-filter: blur(8px);
+}
+
+.rov-stage .seg-switch button {
+  color: rgba(233, 212, 191, 0.72);
+}
+
+.rov-stage .seg-switch button.active {
+  background: var(--amber);
+  color: var(--navy);
+}
+
 .rov-toolbar {
   padding: 14px 18px;
-  background: var(--cream-soft);
-  border-top: 1px solid var(--line-light);
+  background: #011626;
+  border-top: 1px solid rgba(233, 212, 191, 0.14);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 8px;
+}
+
+.rov-toolbar .tool-pill {
+  border-color: rgba(233, 212, 191, 0.24);
+  color: var(--cream);
+}
+
+.rov-toolbar .tool-pill:hover {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: var(--navy);
+}
+
+.rov-toolbar .tool-pill.active {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: var(--navy);
 }
 
 .tool-pill {
@@ -2104,8 +2138,8 @@ dialog.lightbox::backdrop {
         <div class="hero-main-grid">
           <div>
             <h1 class="hero-headline">
-              Подводные осмотры <span class="em">на плаву</span> —<br>
-              <span class="dim">видим корпус, винт и руль без постановки в док.</span>
+              Подводные осмотры <span class="em">на&nbsp;плаву.</span><br>
+              <span class="dim">Видим корпус, винт и&nbsp;руль<br>без постановки в&nbsp;док.</span>
             </h1>
             <p class="hero-sub">
               Собственный телеуправляемый аппарат CHASING M2 PRO и сертифицированный пилот в штате. Вы наблюдаете съёмку в реальном времени и получаете видео 4K и крупные планы деталей.
@@ -3707,21 +3741,55 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     let lastW = ctx.w, lastH = ctx.h;
 
     const scene = new T.Scene();
-    scene.environment = createEnv(ctx.renderer, 'parchment');
-    scene.add(new T.HemisphereLight(0xffffff, 0xcbd5e1, 0.95));
-    const key = new T.DirectionalLight(0xfffaf2, 1.65);
-    key.position.set(-6, 10, 8);
+    scene.environment = createEnv(ctx.renderer, 'ocean');
+    scene.add(new T.HemisphereLight(0xd9f0ff, 0x0a2942, 0.95));
+    const key = new T.DirectionalLight(0xfff6eb, 2.25);
+    key.position.set(-6, 10, 9);
     scene.add(key);
-    const fill = new T.DirectionalLight(0xe0f2fe, 1.1);
-    fill.position.set(8, 5, -7);
+    const fill = new T.DirectionalLight(0x45a4e6, 2.1);
+    fill.position.set(8, 5, -8);
     scene.add(fill);
+    const warmRim = new T.DirectionalLight(0xfeb161, 0.9);
+    warmRim.position.set(5, -4, 6);
+    scene.add(warmRim);
 
     const cam = new T.PerspectiveCamera(31, lastW / lastH, 0.1, 100);
     const pivot = new T.Group();
     const built = buildGroup(modelData, 'rov');
     pivot.add(built.group);
+
+    // Subtle volumetric twin LED spotlight beams on the 3D underwater drone
+    const rovBeamL = createLightCone(4.2, 1.25, 0.11);
+    rovBeamL.position.set(-0.75, 0, 2.45);
+    const rovBeamR = createLightCone(4.2, 1.25, 0.11);
+    rovBeamR.position.set(0.75, 0, 2.45);
+    const rovBeams = new T.Group();
+    rovBeams.add(rovBeamL, rovBeamR);
+    built.group.add(rovBeams);
+
     scene.add(pivot);
-    scene.add(createContactShadow());
+
+    // Subtle glowing ocean compass ring beneath the ROV
+    const floorGroup = new T.Group();
+    floorGroup.position.y = -1.42;
+    [1.8, 2.9].forEach((r, idx) => {
+      const pts = [];
+      for (let i = 0; i <= 72; i++) {
+        const a = (i / 72) * Math.PI * 2;
+        pts.push(new T.Vector3(Math.cos(a) * r, 0, Math.sin(a) * r));
+      }
+      floorGroup.add(
+        new T.Line(
+          new T.BufferGeometry().setFromPoints(pts),
+          new T.LineBasicMaterial({
+            color: idx === 0 ? 0xfeb161 : 0x5aaae0,
+            transparent: true,
+            opacity: idx === 0 ? 0.34 : 0.24,
+          })
+        )
+      );
+    });
+    scene.add(floorGroup);
 
     const st = {
       yaw: -0.62, pitch: 0.26, dist: 8.8,
@@ -3785,6 +3853,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       st.spread = lerp(st.spread, st.exploded ? 1 : 0, damp);
 
       for (const m of built.meshes) m.position.copy(m.userData.dir).multiplyScalar(st.spread);
+      rovBeams.position.z = st.spread * 0.82;
       pivot.position.y = reduceMotion ? 0 : Math.sin(now * 0.0014) * 0.04;
 
       const cp = Math.cos(st.pitch);
